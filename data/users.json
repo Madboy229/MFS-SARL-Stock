@@ -1,0 +1,30 @@
+[
+  {
+    "username": "proprietaire",
+    "password": "$2b$10$OlWo4pyXPyObU2zUrwK0rOhjWEdjjzulNxVbrOXQI5QWSFPY.r4Ya",
+    "role": "proprietaire",
+    "id": 1,
+    "created_at": "2025-07-28T17:52:46.126Z"
+  },
+  {
+    "username": "chef1",
+    "password": "$2b$10$tnFWdkCzGJBF9iUSLZu3we7FAf1wzrq8HMIO1VGgN4Uo7ALG4O3bC",
+    "role": "chef_magasin",
+    "id": 2,
+    "created_at": "2025-07-28T17:52:46.186Z"
+  },
+  {
+    "username": "chef2",
+    "password": "$2b$10$LAAQ9qAuhT2a18A2lxIju.0KvCHkjkaIlmVjf6qm/4MsUktrsLQRe",
+    "role": "chef_magasin",
+    "id": 3,
+    "created_at": "2025-07-28T17:52:46.245Z"
+  },
+  {
+    "username": "chef3",
+    "password": "$2b$10$muGGjlYKmEfsozRQe3360./PNyOXnXQDXFJbJA05l8JrSGebY3ZMe",
+    "role": "chef_magasin",
+    "id": 4,
+    "created_at": "2025-07-28T17:52:46.304Z"
+  }
+]
