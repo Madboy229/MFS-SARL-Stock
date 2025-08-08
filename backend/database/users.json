@@ -1,0 +1,30 @@
+[
+  {
+    "id": "1",
+    "name": "Administrateur",
+    "email": "admin@mfs-sarl.com",
+    "password": "$2b$10$HdVvD358jwSQBsvZy0bPmumGQsL/VJ4AZLNVilUy9aD0R3YpuNhkm",
+    "role": "admin"
+  },
+  {
+    "id": "2",
+    "name": "Chef Magasin 1",
+    "email": "chef1@mfs-sarl.com",
+    "password": "$2b$10$hV//aWMi1cbmbtBUAPFxSuKB12dcmLRQrHLU0yNffKen6YhBoleOy",
+    "role": "manager"
+  },
+  {
+    "id": "3",
+    "name": "Chef Magasin 2",
+    "email": "chef2@mfs-sarl.com",
+    "password": "$2b$10$hV//aWMi1cbmbtBUAPFxSuKB12dcmLRQrHLU0yNffKen6YhBoleOy",
+    "role": "manager"
+  },
+  {
+    "id": "4",
+    "name": "Chef Magasin 3",
+    "email": "chef3@mfs-sarl.com",
+    "password": "$2b$10$hV//aWMi1cbmbtBUAPFxSuKB12dcmLRQrHLU0yNffKen6YhBoleOy",
+    "role": "manager"
+  }
+]

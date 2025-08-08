@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1",
+    "name": "Riz parfumé",
+    "category": "Riz",
+    "unit": "sac",
+    "minimumStock": 10
+  },
+  {
+    "id": "2",
+    "name": "Huile végétale",
+    "category": "Huile",
+    "unit": "bidon",
+    "minimumStock": 5
+  },
+  {
+    "id": "3",
+    "name": "Sucre blanc",
+    "category": "Sucre",
+    "unit": "sac",
+    "minimumStock": 8
+  }
+]
