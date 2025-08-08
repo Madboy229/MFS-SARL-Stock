@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API - MFS SARL</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background-color: #d4edda; border: 1px solid #c3e6cb; color: #155724; }
+        .error { background-color: #f8d7da; border: 1px solid #f5c6cb; color: #721c24; }
+        button { margin: 5px; padding: 10px 15px; cursor: pointer; }
+        #logs { background-color: #f8f9fa; padding: 10px; border-radius: 5px; max-height: 400px; overflow-y: auto; }
+    </style>
+</head>
+<body>
+    <h1>Test de l'API MFS SARL</h1>
+    
+    <div>
+        <button onclick="testLogin()">1. Test Login</button>
+        <button onclick="testStockAPI()">2. Test Stock API</button>
+        <button onclick="testDashboardStats()">3. Test Dashboard Stats</button>
+        <button onclick="clearLogs()">Effacer les logs</button>
+    </div>
+    
+    <div id="results"></div>
+    <div id="logs"></div>
+
+    <script src="js/api.js"></script>
+    <script>
+        let currentToken = null;
+        
+        function log(message, type = 'info') {
+            const logs = document.getElementById('logs');
+            const timestamp = new Date().toLocaleTimeString();
+            logs.innerHTML += `<div style="color: ${type === 'error' ? 'red' : 'black'}">[${timestamp}] ${message}</div>`;
+            logs.scrollTop = logs.scrollHeight;
+            console.log(message);
+        }
+        
+        function showResult(message, success = true) {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `result ${success ? 'success' : 'error'}`;
+            div.textContent = message;
+            results.appendChild(div);
+        }
+        
+        function clearLogs() {
+            document.getElementById('logs').innerHTML = '';
+            document.getElementById('results').innerHTML = '';
+        }
+        
+        async function testLogin() {
+            try {
+                log('Test de connexion...');
+                const response = await API.login('admin@mfs-sarl.com', 'admin123');
+                currentToken = response.token;
+                localStorage.setItem('token', currentToken);
+                log(`Token reçu: ${currentToken.substring(0, 20)}...`);
+                showResult('✅ Connexion réussie !');
+            } catch (error) {
+                log(`Erreur login: ${error.message}`, 'error');
+                showResult('❌ Erreur de connexion: ' + error.message, false);
+            }
+        }
+        
+        async function testStockAPI() {
+            try {
+                if (!currentToken) {
+                    await testLogin();
+                }
+                log('Test récupération stocks...');
+                const stocks = await API.getCurrentStock();
+                log(`Stocks récupérés: ${JSON.stringify(stocks, null, 2)}`);
+                showResult(`✅ ${stocks.length} produits en stock récupérés`);
+            } catch (error) {
+                log(`Erreur stock: ${error.message}`, 'error');
+                showResult('❌ Erreur récupération stocks: ' + error.message, false);
+            }
+        }
+        
+        async function testDashboardStats() {
+            try {
+                if (!currentToken) {
+                    await testLogin();
+                }
+                log('Test statistiques dashboard...');
+                const stats = await API.getDashboardStats();
+                log(`Stats récupérées: ${JSON.stringify(stats, null, 2)}`);
+                showResult(`✅ Statistiques récupérées`);
+            } catch (error) {
+                log(`Erreur stats: ${error.message}`, 'error');
+                showResult('❌ Erreur récupération stats: ' + error.message, false);
+            }
+        }
+        
+        // Auto-test au chargement
+        window.addEventListener('DOMContentLoaded', () => {
+            log('Page de test chargée');
+            log('Base API: ' + (typeof API !== 'undefined' ? 'Définie' : 'Non définie'));
+        });
+    </script>
+</body>
+</html>
